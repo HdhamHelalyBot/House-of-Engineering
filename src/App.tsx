@@ -31,6 +31,7 @@ import {
   Building2,
   HardHat,
   ChevronLeft,
+  LayoutGrid,
   LayoutDashboard,
   ChevronDown,
   Instagram,
@@ -258,9 +259,9 @@ export default function App() {
 
             <nav className="flex items-center gap-8 text-xs font-black uppercase tracking-widest leading-6">
               <a href="#" onClick={(e) => { e.preventDefault(); handleBackToHome(); }} className="hover:text-red-500 transition-colors">الرئيسية</a>
-              <a href="#" className="hover:text-red-500 transition-colors">الماركات</a>
-              <a href="#" className="hover:text-red-500 transition-colors">العروض الأسبوعية</a>
-              <a href="#" className="hover:text-red-500 transition-colors">المشاريع المنفذة</a>
+              <a href="#" onClick={(e) => { e.preventDefault(); handlePageClick('brands'); }} className="hover:text-red-500 transition-colors">الماركات</a>
+              <a href="#" onClick={(e) => { e.preventDefault(); handlePageClick('offers'); }} className="hover:text-red-500 transition-colors">العروض الأسبوعية</a>
+              <a href="#" onClick={(e) => { e.preventDefault(); handlePageClick('projects'); }} className="hover:text-red-500 transition-colors">المشاريع المنفذة</a>
               <a href="#" onClick={(e) => { e.preventDefault(); handlePageClick('about'); }} className="hover:text-red-500 transition-colors">من نحن</a>
             </nav>
           </div>
@@ -301,6 +302,22 @@ export default function App() {
                     <span>{cat.name}</span>
                   </button>
                 ))}
+                
+                <div className="p-4 border-b border-gray-100 bg-gray-50 font-black text-xs text-slate-900 uppercase tracking-widest text-right mt-4">صفحات الشركة</div>
+                {[
+                  { id: 'brands', name: 'الماركات العالميه' },
+                  { id: 'offers', name: 'العروض الأسبوعية' },
+                  { id: 'projects', name: 'المشاريع المنفذة' },
+                  { id: 'about', name: 'من نحن' },
+                ].map((page) => (
+                  <button 
+                    key={page.id}
+                    onClick={() => handlePageClick(page.id)}
+                    className="w-full flex items-center gap-4 px-6 py-4 border-b border-gray-50 text-sm font-bold text-slate-700 hover:bg-slate-50 transition-all text-right"
+                  >
+                    <span>{page.name}</span>
+                  </button>
+                ))}
               </div>
             </motion.aside>
           </>
@@ -322,6 +339,9 @@ export default function App() {
                  {selectedPage === 'contact' && 'تواصل معنا'}
                  {selectedPage === 'account' && 'حسابي'}
                  {selectedPage === 'cart' && 'سلة المشتريات'}
+                 {selectedPage === 'brands' && 'الماركات العالمية'}
+                 {selectedPage === 'offers' && 'العروض الأسبوعية'}
+                 {selectedPage === 'projects' && 'المشاريع المنفذة'}
                </span>
             </div>
 
@@ -338,9 +358,65 @@ export default function App() {
                 {selectedPage === 'contact' && 'تواصل مع الخبراء'}
                 {selectedPage === 'account' && 'تسجيل الدخول إلى حسابك'}
                 {selectedPage === 'cart' && 'سلة المشتريات الخاصة بك'}
+                {selectedPage === 'brands' && 'شركاؤنا من الماركات العالمية'}
+                {selectedPage === 'offers' && 'أقوى العروض والخصومات الأسبوعية'}
+                {selectedPage === 'projects' && 'سجل المشاريع الهندسية المنفذة'}
               </h2>
 
               <div className="bg-white p-10 md:p-16 rounded-3xl shadow-xl border border-gray-100 leading-loose text-gray-600 font-bold space-y-6">
+                 {selectedPage === 'brands' && (
+                   <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+                     {BRANDS.map((brand, i) => (
+                       <div key={i} className="flex flex-col items-center justify-center p-10 bg-gray-50 rounded-3xl border border-gray-100 hover:border-red-600 transition-all group cursor-pointer hover:shadow-xl hover:shadow-red-600/5">
+                         <brand.icon size={60} className="text-gray-400 group-hover:text-red-600 mb-6 transition-colors" />
+                         <span className="font-black text-slate-900 text-lg">{brand.name}</span>
+                         <span className="text-[10px] text-gray-400 font-bold mt-2 uppercase tracking-widest">Authorized Partner</span>
+                       </div>
+                     ))}
+                   </div>
+                 )}
+
+                 {selectedPage === 'offers' && (
+                   <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                      {[1, 2, 3, 4].map((n) => (
+                        <div key={n} className="relative overflow-hidden group rounded-3xl border border-gray-100 bg-gray-50 p-8 flex items-center gap-8">
+                           <div className="absolute top-4 right-4 bg-red-600 text-white text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-tighter shadow-lg shadow-red-600/30">خصم 25%</div>
+                           <div className="w-32 h-32 bg-white rounded-2xl flex items-center justify-center p-6 border border-gray-100 group-hover:scale-110 transition-transform">
+                              <Zap size={50} className="text-red-600" />
+                           </div>
+                           <div>
+                              <h5 className="text-xl font-black text-slate-900 mb-2">عرض المجموعة الكاملة</h5>
+                              <p className="text-sm text-gray-500 mb-4 font-bold">باقة متكاملة من أجهزة التحكم والوقاية الهندسية بأسعار خاصة جداً.</p>
+                              <button className="text-red-600 font-black text-xs uppercase tracking-widest hover:underline">اكتشف العروض</button>
+                           </div>
+                        </div>
+                      ))}
+                   </div>
+                 )}
+
+                 {selectedPage === 'projects' && (
+                   <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+                      {[
+                        { title: 'مشروع محطة توليد الكهرباء', location: 'العاصمة الإدارية', desc: 'توريد وتركيب لوحات التحكم الذكية ونظام المراقبة عن بعد.' },
+                        { title: 'تطوير مصنع الكيماويات', location: 'مدينة السادس من أكتوبر', desc: 'تحديث أنظمة القيادة والمحركات لخطوط الإنتاج الرئيسية.' },
+                        { title: 'مجمع الصناعات الحديثة', location: 'بورسعيد', desc: 'توريد قطع غيار PLC والحماية لشبكة التوزيع الداخلية.' },
+                        { title: 'مركز البيانات الوطني', location: 'التجمع الخامس', desc: 'تصميم وتنفيذ نظام الحماية المتقدم من تذبذب التيار.' }
+                      ].map((project, i) => (
+                        <div key={i} className="group cursor-pointer">
+                           <div className="relative aspect-video bg-gray-100 rounded-3xl mb-6 overflow-hidden flex items-center justify-center border border-gray-100">
+                              <LayoutGrid size={60} className="text-gray-200" />
+                              <div className="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/40 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100">
+                                 <button className="bg-white text-slate-900 px-8 py-3 rounded-full font-black text-xs uppercase tracking-widest">عرض التفاصيل</button>
+                              </div>
+                           </div>
+                           <span className="text-[10px] font-black text-red-600 uppercase tracking-widest mb-1 block">{project.location}</span>
+                           <h5 className="text-2xl font-black text-slate-900 mb-2 tracking-tighter">{project.title}</h5>
+                           <p className="text-sm text-gray-500 font-bold leading-relaxed">{project.desc}</p>
+                        </div>
+                      ))}
+                   </div>
+                 )}
+
                  {selectedPage === 'account' && (
                    <div className="max-w-md mx-auto py-10">
                       <div className="text-center mb-10">
